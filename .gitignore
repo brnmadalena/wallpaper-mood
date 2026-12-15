@@ -1,0 +1,12 @@
+build/
+dist/
+*.user
+*.suo
+.vs/
+.env
+.env.*
+*.sqlite*
+*.db
+*.part
+mistura-pendente.json
+Imagens/
