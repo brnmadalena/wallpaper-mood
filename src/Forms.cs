@@ -148,6 +148,8 @@ public partial class MainView {
             var login=Check(auto,"Trocar ao entrar no Windows",Desktop.Startup,"Inicia em segundo plano e aplica uma nova imagem.");
             var minimize=Check(auto,"Minimizar para a bandeja do sistema",opt.MinimizeToTray,
                 "Ao minimizar, o app sai da barra de tarefas. Para reabrir, clique duas vezes no ícone perto do relógio.");
+            var cadencia=Check(auto,"Permitir controle pelo Cadência",opt.Cadencia,
+                "O tablet pareado pode ver prévias da reserva, dos favoritos e das imagens atuais, trocar o fundo e marcar favoritos.");
             var times=Input(opt.Times,"Horários de troca");
             Field(auto,"Horários extras",times,"Use o formato 08:00, 14:30, 20:00. Deixe em branco para trocar só ao entrar ou manualmente.");
             var displays=Section("Telas e qualidade");
@@ -168,6 +170,7 @@ public partial class MainView {
             commit=()=>{
                 Options.Schedule(times.Text);
                 opt.MinimizeToTray=minimize.IsChecked==true;
+                opt.Cadencia=cadencia.IsChecked==true;
                 opt.Times=times.Text.Trim();opt.Quality=(string)combo.SelectedItem;opt.Different=different.IsChecked==true;
                 opt.Learn=learn.IsChecked==true;opt.Smart=smart.IsChecked==true;opt.South=south.IsChecked==true;opt.City=city.Text.Trim();
                 if(login.IsChecked!=Desktop.Startup)Desktop.Startup=login.IsChecked==true;

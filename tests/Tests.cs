@@ -169,6 +169,14 @@ static class Tests {
                 store.Save(db);var saved=store.Load();
                 Check(saved.Active().Single().Favorite && saved.Active().Single().Hash==pick.Hash,"persistência em SQLite");
                 var view=new MainView(store,true);
+                if(args.Contains("bridge")){
+                    string file;
+                    Check(view.BridgeCommand("image ../other",out file)==null && file==null,"ponte recusa caminhos");
+                    view.StartBridge(".Test");
+                    app.ShutdownMode=ShutdownMode.OnExplicitShutdown;
+                    new Thread(()=>{Console.ReadLine();app.Dispatcher.BeginInvoke(new Action(()=>app.Shutdown()));}){IsBackground=true}.Start();
+                    Console.WriteLine("READY");app.Run();return 0;
+                }
                 Check(view.CheckDraft(),"restaura rascunho sem mudar preferências e sem campo de busca");
                 for(int i=0;i<7;i++)view.RenderTest(i,Path.Combine(root,"page"+i+".png"),1100,790);
                 view.RenderTest(0,Path.Combine(root,"small.png"),850,590);

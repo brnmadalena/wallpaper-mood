@@ -90,7 +90,7 @@ static class Program {
                     app.MainWindow=window;
                     app.DispatcherUnhandledException+=(s,e)=>{e.Handled=true;window.Report(e.Exception.Message);};
                     var wait=ThreadPool.RegisterWaitForSingleObject(signal,(s,t)=>app.Dispatcher.BeginInvoke(new Action(window.Restore)),null,-1,false);
-                    app.Startup+=(s,e)=>{if(prepare)window.Prepare();else window.Start(login);};
+                    app.Startup+=(s,e)=>{if(prepare)window.Prepare();else window.Start(login,args.Contains("--background"));};
                     Environment.ExitCode=app.Run();wait.Unregister(null);
                 }
             }

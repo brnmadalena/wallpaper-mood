@@ -35,7 +35,8 @@ public partial class MainView : Window {
         };
         Closing+=(s,e)=>{if(!closing && !preview){e.Cancel=true;Hide();}};
     }
-    public async void Start(bool login) {
+    public async void Start(bool login,bool background=false) {
+        StartBridge();
         tray=new Forms.NotifyIcon{Text="Wallpaper Mood",Icon=System.Drawing.Icon.ExtractAssociatedIcon(Desktop.Exe),Visible=true};
         tray.DoubleClick+=(s,e)=>Restore();
         var menu=new Forms.ContextMenuStrip();
@@ -46,7 +47,7 @@ public partial class MainView : Window {
         tray.ContextMenuStrip=menu;
         timer=new DispatcherTimer{Interval=TimeSpan.FromSeconds(20)};
         timer.Tick+=(s,e)=>Tick();timer.Start();
-        if(!login) {
+        if(!login && !background) {
             if(File.Exists(DraftFile))Navigate(2);
             Restore();
         }
@@ -123,7 +124,7 @@ public partial class MainView : Window {
         finally{changing=false;}
     }
     void ApplyOne(Picture p){
-        screens=Desktop.Screens();
+        if(!preview)screens=Desktop.Screens();
         if(db.Settings.Different && screens.Count>1) {
             var others=db.Active().ToList();
             var chosen=new List<Picture>();

@@ -29,6 +29,14 @@ A versão portátil pode ser executada diretamente. Se ativar a inicialização 
 
 ## Reserva e histórico
 
+### Integração com o Cadência
+
+Baixe o [Cadência 1.5 ou mais recente](https://github.com/brnmadalena/cadencia/releases/latest) e habilite **Fundos** na janela do programa no PC.
+
+Com os dois aplicativos atualizados e abertos na mesma conta do Windows, use **Fundos** no tablet pareado ao Cadência para visualizar prévias, marcar favoritos e trocar imagens. **Trocar agora** segue as regras da reserva. O controle por tela usa a opção de fundos diferentes por monitor. A comunicação entre aplicativos usa um canal restrito à conta local. O Cadência usa HTTP na rede local, portanto use apenas uma rede de confiança. Para bloquear a integração, desmarque **Permitir controle pelo Cadência** em **Ajustes** e salve.
+
+### Arquivos locais
+
 Os dados ficam em `%LOCALAPPDATA%\WallpaperMood`. A reserva tem meta de dez imagens. A troca automática exclui arquivos conhecidos pelo identificador ou SHA-256. Se a reserva acabar e nenhuma fonte oferecer itens novos, o app mantém o papel de parede e tenta novamente em dez minutos enquanto estiver aberto. Fotos visualmente iguais salvas em arquivos diferentes podem reaparecer.
 
 A biblioteca conserva favoritos, imagens atuais e as 60 imagens recentes não favoritas. O histórico exibe o último uso de cada arquivo disponível. O limite por arquivo é 32 MiB e 75 megapixels. A classificação, a resolução e os bloqueios podem reduzir a oferta. Atribuições de envio identificam o usuário que publicou a imagem, que pode ser diferente do autor.

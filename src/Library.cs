@@ -41,6 +41,7 @@ public class Options {
     }
     public bool Alpha;
     public bool MinimizeToTray=true;
+    public bool Cadencia=true;
     public string ProtectedKey="";
     public bool Wall=true, Bing=true, Local, Different, Learn=true, Smart=true, Safe=true, South=true;
     public string Folder="", Blocked="", City="", Times="", Palette="", Quality="Auto";
