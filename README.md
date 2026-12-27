@@ -1,5 +1,11 @@
 # Wallpaper Mood
 
+> **Este projeto agora faz parte do [Cadência](https://github.com/brnmadalena/cadencia).**
+>
+> A partir da versão 2.0, o Cadência inclui os temas, a reserva, os favoritos e a troca de papel de parede, com controle pelo tablet e licença MIT. [Baixe o Cadência](https://github.com/brnmadalena/cadencia/releases/latest) e siga as [instruções de migração](https://github.com/brnmadalena/cadencia#migrar-do-wallpaper-mood). Sua biblioteca é mantida.
+>
+> Este repositório está arquivado e não recebe atualizações. O Wallpaper Mood 1.1 funciona sozinho ou com o [Cadência 1.5](https://github.com/brnmadalena/cadencia/releases/tag/v1.5.0). As instruções abaixo se referem a essa versão.
+
 Troque o papel de parede a cada login no Windows. Escolha os temas, ajuste a frequência de cada um e mantenha uma reserva de imagens para os dias sem internet.
 
 **Windows 10 e 11 x64** · Interface em português · Instalação por usuário
